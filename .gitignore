@@ -1,0 +1,56 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+
+# Python / Django
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.sqlite3
+/backend/media/
+/backend/staticfiles/
+celerybeat-schedule*
+
+# Node
+node_modules/
+npm-debug.log*
+*.tsbuildinfo
+
+# React Native / Expo
+/mobile/.expo/
+/mobile/dist/
+/mobile/web-build/
+/mobile/expo-env.d.ts
+/mobile/android/
+/mobile/ios/
+
+# Angular
+/admin/.angular/
+/admin/dist/
+/admin/coverage/
+
+# Docker (ajustes personales)
+docker-compose.override.yml
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,88 @@
+# SPOT
+
+Aplicación móvil para descubrir lugares, panoramas y experiencias urbanas, con un panel web de administración. Parte en Santiago de Chile y se diseña para sumar otras ciudades.
+
+> **Estado:** preparación inicial. El repositorio tiene la estructura de carpetas y la base de datos local. La app, el panel y la API todavía no tienen código.
+
+## Qué hará
+
+- **Explorar:** lugares y panoramas en tarjetas con fotografías grandes.
+- **Mapa:** lugares georreferenciados con filtros por categoría combinables.
+- **Agenda:** eventos con fecha y ubicación, revisados antes de publicarse.
+- **Comunidad:** propuestas de lugares, fotos, opiniones y valoraciones.
+- **Colecciones y rutas:** listas personales y recorridos con paradas ordenadas.
+- **Progreso:** visitas, XP, insignias y torneos fotográficos.
+- **Administración:** moderación de lugares, eventos, fotos y reportes.
+
+## Tecnologías propuestas
+
+Se confirmarán al implementar cada componente.
+
+| Capa | Tecnología |
+| --- | --- |
+| App móvil | React Native, Expo y TypeScript |
+| Panel web | Angular y TypeScript |
+| API | Python y Django REST Framework |
+| Base de datos | PostgreSQL y PostGIS |
+| Tareas en segundo plano | Celery y Redis |
+| Notificaciones | Firebase Cloud Messaging |
+| Mapas e imágenes | Mapbox y Cloudinary (por evaluar) |
+
+El backend será un monolito modular. La app y el panel usarán la misma API REST y ninguno accederá directamente a la base de datos.
+
+## Estructura
+
+| Carpeta | Contenido |
+| --- | --- |
+| `mobile/` | Aplicación móvil |
+| `admin/` | Panel web de administración y moderación |
+| `backend/config/` | Configuración general de Django |
+| `backend/apps/` | Módulos del backend, uno por dominio |
+| `backend/integrations/` | Mapas, fuentes de eventos y almacenamiento |
+| `docs/` | Arquitectura, base de datos y API |
+| `infrastructure/` | Infraestructura y despliegue |
+
+Los archivos `.gitkeep` solo sirven para que Git guarde las carpetas vacías. Se pueden borrar cuando la carpeta tenga contenido.
+
+## Levantar la base de datos
+
+Necesitas [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado y abierto. Ejecuta los comandos en PowerShell, desde la raíz del repositorio.
+
+1. Crea tu configuración local y cambia la contraseña en `.env`:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+2. Inicia la base de datos:
+
+   ```powershell
+   docker compose up -d
+   ```
+
+3. Comprueba que aparezca como `healthy`:
+
+   ```powershell
+   docker compose ps
+   ```
+
+Para detenerla sin borrar los datos, usa `docker compose down`.
+
+## Etapas
+
+0. Preparación
+1. Base técnica
+2. API y usuarios
+3. Lugares
+4. App móvil inicial
+5. Fotografías
+6. Eventos
+7. Colecciones y rutas
+8. Visitas y progreso
+9. Torneos
+10. Panel web
+11. Calidad y despliegue
+
+## Seguridad
+
+No subas claves ni contraseñas. Guárdalas en `.env`, que Git ignora, y agrega a `.env.example` solo los nombres de las variables con valores de ejemplo.

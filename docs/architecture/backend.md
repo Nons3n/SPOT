@@ -8,7 +8,8 @@ Un solo proyecto Django, dividido en módulos por dominio dentro de `backend/app
 | --- | --- |
 | Django 5.2 LTS | Tiene soporte extendido. La siguiente LTS será la 6.2. |
 | El backend corre en Docker | GeoDjango necesita GDAL, GEOS y PROJ, difíciles de instalar en Windows. También evita depender del Python de cada equipo. |
-| Modelo `users.User` propio | Django hace muy difícil cambiar el modelo de usuario después de la primera migración. Por ahora es igual al de Django. |
+| Modelo `users.User` propio | Django hace muy difícil cambiar el modelo de usuario después de la primera migración. Tiene un rol y su perfil está en `UserProfile`. |
+| Cuentas con django-allauth | Resuelve la verificación, la recuperación, los límites de intentos y Google sin escribir esa seguridad a mano. Ver [cuentas](../api/cuentas.md). |
 | Endpoints cerrados por defecto | Cada endpoint público debe declararlo de forma explícita. |
 | Secretos en variables de entorno | Sin `DJANGO_SECRET_KEY` o los datos de la base, el backend no arranca. |
 
@@ -27,5 +28,6 @@ La configuración de producción se creará en la etapa de despliegue.
 
 ## Pendiente
 
-- Método de autenticación de la app móvil e inicio de sesión con correo o nombre de usuario (etapa 2).
+- Servicio para enviar correos reales, antes de publicar.
+- Caché compartida para los límites de intentos, cuando haya más de un proceso.
 - Celery y Redis, cuando exista la primera tarea en segundo plano.

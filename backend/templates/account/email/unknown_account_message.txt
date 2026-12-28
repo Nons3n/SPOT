@@ -1,0 +1,4 @@
+{% extends "account/email/base_message.txt" %}
+{% block content %}Alguien pidió entrar a SPOT o recuperar la contraseña con este correo ({{ email }}), pero no hay ninguna cuenta asociada.
+
+Si fuiste tú, prueba con otro correo o crea una cuenta. Si no, puedes ignorar este mensaje.{% endblock content %}

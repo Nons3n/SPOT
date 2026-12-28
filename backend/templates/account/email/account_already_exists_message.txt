@@ -1,0 +1,6 @@
+{% extends "account/email/base_message.txt" %}
+{% block content %}Alguien intentó crear una cuenta en SPOT con este correo ({{ email }}), pero ya existe una.
+
+Si fuiste tú, entra con tu contraseña o con Google. Si olvidaste la contraseña, puedes recuperarla desde la pantalla de inicio de sesión.
+
+Si no fuiste tú, puedes ignorar este mensaje.{% endblock content %}

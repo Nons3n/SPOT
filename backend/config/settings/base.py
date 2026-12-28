@@ -19,6 +19,11 @@ INSTALLED_APPS = [
     "django.contrib.gis",
     "rest_framework",
     "drf_spectacular",
+    "allauth",
+    "allauth.account",
+    "allauth.headless",
+    "allauth.socialaccount",
+    "allauth.socialaccount.providers.google",
     "apps.users",
 ]
 
@@ -30,6 +35,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "allauth.account.middleware.AccountMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -38,6 +44,7 @@ ASGI_APPLICATION = "config.asgi.application"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -72,6 +79,50 @@ AUTH_PASSWORD_VALIDATORS = [
     )
 ]
 
+AUTHENTICATION_BACKENDS = [
+    # Nombre de usuario y contraseña, solo para la administración de Django.
+    "django.contrib.auth.backends.ModelBackend",
+    # Correo y contraseña, o Google, para la app móvil y el panel web.
+    "allauth.account.auth_backends.AuthenticationBackend",
+]
+
+# Duración de una sesión, en segundos.
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 30
+
+# Cuentas (django-allauth). Solo se usa su API, no sus páginas.
+HEADLESS_ONLY = True
+HEADLESS_CLIENTS = ["app"]
+# allauth exige estas direcciones para algunos correos. Los textos de SPOT no las
+# muestran, porque la app todavía no tiene enlaces propios.
+HEADLESS_FRONTEND_URLS = {
+    "account_signup": "spot://registro",
+    "account_reset_password": "spot://recuperar",
+}
+ACCOUNT_LOGIN_METHODS = {"email"}
+ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*"]
+ACCOUNT_SESSION_REMEMBER = True
+ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
+ACCOUNT_PASSWORD_RESET_BY_CODE_ENABLED = True
+ACCOUNT_EMAIL_SUBJECT_PREFIX = "SPOT: "
+
+# Google confirma de quién es el correo, así que quien ya tiene cuenta con ese
+# correo entra a la misma cuenta. No activar con proveedores menos confiables.
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+
+GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
+SOCIALACCOUNT_PROVIDERS = {
+    "google": {
+        # Sin GOOGLE_CLIENT_ID, entrar con Google queda desactivado.
+        "APPS": [{"client_id": GOOGLE_CLIENT_ID, "secret": ""}]
+        if GOOGLE_CLIENT_ID
+        else [],
+    }
+}
+
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "SPOT <no-reply@localhost>")
+
 LANGUAGE_CODE = "es"
 TIME_ZONE = "America/Santiago"
 USE_I18N = True
@@ -81,6 +132,10 @@ STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "apps.users.authentication.SessionTokenAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
+    ],
     # Todo endpoint exige sesión, salvo que declare lo contrario.
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",

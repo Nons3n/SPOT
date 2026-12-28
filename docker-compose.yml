@@ -27,6 +27,7 @@ services:
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.local
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Define DJANGO_SECRET_KEY en .env}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       POSTGRES_HOST: db
       POSTGRES_DB: ${POSTGRES_DB:-spot}
       POSTGRES_USER: ${POSTGRES_USER:-spot}

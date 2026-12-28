@@ -1,0 +1,6 @@
+{% extends "account/email/base_message.txt" %}
+{% block content %}Tu código para confirmar este correo en SPOT es:
+
+{{ code }}
+
+Escríbelo en la app para terminar de entrar. Si no lo pediste, puedes ignorar este mensaje.{% endblock content %}

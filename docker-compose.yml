@@ -1,5 +1,4 @@
 # Servicios locales de desarrollo.
-# Por ahora solo la base de datos; el backend se agregará cuando exista.
 name: spot
 
 services:
@@ -21,6 +20,25 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+
+  backend:
+    build: ./backend
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.local
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Define DJANGO_SECRET_KEY en .env}
+      POSTGRES_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB:-spot}
+      POSTGRES_USER: ${POSTGRES_USER:-spot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copia .env.example como .env y define POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      # Los cambios en el código se ven sin reconstruir la imagen.
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   db_data:

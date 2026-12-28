@@ -2,7 +2,7 @@
 
 Aplicación móvil para descubrir lugares, panoramas y experiencias urbanas, con un panel web de administración. Parte en Santiago de Chile y se diseña para sumar otras ciudades.
 
-> **Estado:** preparación inicial. El repositorio tiene la estructura de carpetas y la base de datos local. La app, el panel y la API todavía no tienen código.
+> **Estado:** preparación inicial. El backend arranca y se conecta a la base de datos, pero todavía no tiene funciones de SPOT. La app móvil y el panel aún no tienen código.
 
 ## Qué hará
 
@@ -22,7 +22,7 @@ Se confirmarán al implementar cada componente.
 | --- | --- |
 | App móvil | React Native, Expo y TypeScript |
 | Panel web | Angular y TypeScript |
-| API | Python y Django REST Framework |
+| API | Python, Django 5.2 LTS y Django REST Framework |
 | Base de datos | PostgreSQL y PostGIS |
 | Tareas en segundo plano | Celery y Redis |
 | Notificaciones | Firebase Cloud Messaging |
@@ -44,29 +44,50 @@ El backend será un monolito modular. La app y el panel usarán la misma API RES
 
 Los archivos `.gitkeep` solo sirven para que Git guarde las carpetas vacías. Se pueden borrar cuando la carpeta tenga contenido.
 
-## Levantar la base de datos
+## Levantar el proyecto
 
 Necesitas [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado y abierto. Ejecuta los comandos en PowerShell, desde la raíz del repositorio.
 
-1. Crea tu configuración local y cambia la contraseña en `.env`:
+1. Crea tu configuración local y cambia las claves en `.env`:
 
    ```powershell
    Copy-Item .env.example .env
    ```
 
-2. Inicia la base de datos:
+2. Inicia la base de datos y el backend. Si Docker pide compartir la carpeta `backend`, acepta:
 
    ```powershell
-   docker compose up -d
+   docker compose up -d --build
    ```
 
-3. Comprueba que aparezca como `healthy`:
+3. Abre <http://localhost:8000/api/health/>. Debe responder `{"status":"ok"}`.
 
-   ```powershell
-   docker compose ps
-   ```
+| Dirección | Qué es |
+| --- | --- |
+| <http://localhost:8000/api/docs/> | Documentación de la API |
+| <http://localhost:8000/admin/> | Administración de Django |
 
-Para detenerla sin borrar los datos, usa `docker compose down`.
+Para detener todo sin borrar los datos, usa `docker compose down`.
+
+## Comandos del backend
+
+Con el proyecto levantado:
+
+```powershell
+# Crear un administrador
+docker compose exec backend python manage.py createsuperuser
+
+# Ejecutar las pruebas
+docker compose exec backend python manage.py test
+
+# Crear migraciones después de cambiar un modelo
+docker compose exec backend python manage.py makemigrations
+
+# Ver los registros
+docker compose logs -f backend
+```
+
+Más detalles en [docs/architecture/backend.md](docs/architecture/backend.md).
 
 ## Etapas
 

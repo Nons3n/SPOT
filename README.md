@@ -2,7 +2,7 @@
 
 Aplicación móvil para descubrir lugares, panoramas y experiencias urbanas, con un panel web de administración. Parte en Santiago de Chile y se diseña para sumar otras ciudades.
 
-> **Estado:** preparación inicial. El backend tiene cuentas con correo o Google, perfiles y roles. Todavía no hay lugares ni eventos. La app móvil y el panel aún no tienen código.
+> **Estado:** preparación inicial. El backend tiene cuentas, roles y lugares, con propuestas, revisión y búsqueda por cercanía. Todavía no hay fotos ni eventos. La app móvil y el panel aún no tienen código.
 
 ## Qué hará
 
@@ -87,7 +87,7 @@ docker compose exec backend python manage.py makemigrations
 docker compose logs -f backend
 ```
 
-Más detalles en [backend](docs/architecture/backend.md) y [cuentas, perfiles y roles](docs/api/cuentas.md).
+Más detalles en [backend](docs/architecture/backend.md), [cuentas, perfiles y roles](docs/api/cuentas.md) y [ciudades, categorías y lugares](docs/api/lugares.md).
 
 ## Etapas
 

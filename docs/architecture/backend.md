@@ -12,6 +12,7 @@ Un solo proyecto Django, dividido en módulos por dominio dentro de `backend/app
 | Cuentas con django-allauth | Resuelve la verificación, la recuperación, los límites de intentos y Google sin escribir esa seguridad a mano. Ver [cuentas](../api/cuentas.md). |
 | Endpoints cerrados por defecto | Cada endpoint público debe declararlo de forma explícita. |
 | Secretos en variables de entorno | Sin `DJANGO_SECRET_KEY` o los datos de la base, el backend no arranca. |
+| Una propuesta es un `Place` sin aprobar | Evita copiar datos entre dos tablas al aprobar. Las decisiones quedan en `PlaceReview`. |
 
 ## Configuración
 

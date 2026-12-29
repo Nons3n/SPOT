@@ -1,0 +1,14 @@
+import type { ProposalStatus } from "../types";
+
+export function formatDistance(meters: number) {
+  return meters < 1000
+    ? `${meters} m`
+    : `${(meters / 1000).toFixed(1).replace(".", ",")} km`;
+}
+
+export const STATUS_LABELS: Record<ProposalStatus, string> = {
+  pending: "En revisión",
+  changes_requested: "Necesita cambios",
+  approved: "Publicado",
+  rejected: "Rechazado",
+};

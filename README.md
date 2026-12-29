@@ -2,7 +2,7 @@
 
 Aplicación móvil para descubrir lugares, panoramas y experiencias urbanas, con un panel web de administración. Parte en Santiago de Chile y se diseña para sumar otras ciudades.
 
-> **Estado:** preparación inicial. El backend tiene cuentas, roles y lugares, con propuestas, revisión y búsqueda por cercanía. Todavía no hay fotos ni eventos. La app móvil y el panel aún no tienen código.
+> **Estado:** preparación inicial. El backend tiene cuentas, roles y lugares, con propuestas, revisión y búsqueda por cercanía. La app móvil permite explorar, ver el mapa, crear una cuenta y proponer lugares. Todavía no hay fotos ni eventos, y el panel aún no tiene código.
 
 ## Qué hará
 
@@ -26,7 +26,8 @@ Se confirmarán al implementar cada componente.
 | Base de datos | PostgreSQL y PostGIS |
 | Tareas en segundo plano | Celery y Redis |
 | Notificaciones | Firebase Cloud Messaging |
-| Mapas e imágenes | Mapbox y Cloudinary (por evaluar) |
+| Mapas | MapLibre y OpenFreeMap |
+| Imágenes | Cloudinary (por evaluar) |
 
 El backend será un monolito modular. La app y el panel usarán la misma API REST y ninguno accederá directamente a la base de datos.
 
@@ -88,6 +89,18 @@ docker compose logs -f backend
 ```
 
 Más detalles en [backend](docs/architecture/backend.md), [cuentas, perfiles y roles](docs/api/cuentas.md) y [ciudades, categorías y lugares](docs/api/lugares.md).
+
+## App móvil
+
+Necesitas [Node.js](https://nodejs.org/) y Expo Go para SDK 58 en un teléfono Android, conectado a la misma red. Con el backend levantado:
+
+```powershell
+cd mobile
+npm install
+npx expo start
+```
+
+Escanea el código QR con Expo Go. Más detalles en [app móvil](docs/architecture/mobile.md).
 
 ## Etapas
 

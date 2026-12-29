@@ -11,6 +11,8 @@ Explorar no requiere cuenta. Proponer un lugar sí. El detalle de cada endpoint 
 | `GET /api/places/` | Lugares publicados, por páginas |
 | `GET /api/places/<id>/` | Ficha de un lugar |
 
+Cada lugar incluye su portada en `cover`. Ver [fotografías](fotos.md).
+
 Los filtros de `/api/places/` se pueden combinar:
 
 | Filtro | Ejemplo | Efecto |
@@ -72,4 +74,3 @@ Mientras no exista el panel web, también se puede revisar en <http://localhost:
 
 - Valoraciones y opiniones: falta definir sus reglas.
 - Verificación por la comunidad: falta definir sus reglas.
-- Fotos de los lugares: etapa de fotografías.

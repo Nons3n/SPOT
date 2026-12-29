@@ -4,12 +4,14 @@ import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { PhotoStrip } from "../../src/components/PhotoStrip";
 import { PlaceCard } from "../../src/components/PlaceCard";
 import { ProposalForm } from "../../src/components/ProposalForm";
 import { Button, ErrorState, Loading } from "../../src/components/ui";
+import { useOwnPhotos } from "../../src/hooks/useOwnPhotos";
 import { places } from "../../src/services/places";
 import type { ProposalStatus } from "../../src/types";
-import { STATUS_LABELS } from "../../src/utils/format";
+import { PHOTO_STATUS_LABELS, STATUS_LABELS } from "../../src/utils/format";
 import { colors, radius } from "../../src/utils/theme";
 
 const EXPLANATIONS: Record<ProposalStatus, string> = {
@@ -24,6 +26,7 @@ export default function ProposalDetail() {
   const queryClient = useQueryClient();
   const id = Number(useLocalSearchParams<{ id: string }>().id);
   const [editing, setEditing] = useState(false);
+  const { items: photos } = useOwnPhotos(id);
   const proposal = useQuery({
     queryKey: ["mine", "proposal", id],
     queryFn: () => places.proposal(id),
@@ -62,8 +65,23 @@ export default function ProposalDetail() {
         {reason ? <Text style={styles.text}>Motivo: {reason}</Text> : null}
       </View>
       <Text style={styles.text}>{data.description}</Text>
+      <PhotoStrip
+        photos={photos.map((photo) => ({
+          ...photo,
+          caption: PHOTO_STATUS_LABELS[photo.status],
+        }))}
+      />
+      {data.status === "rejected" ? null : (
+        <Button
+          title="Agregar una foto"
+          onPress={() =>
+            router.push({ pathname: "/add-photo/[id]", params: { id } })
+          }
+        />
+      )}
       {data.status === "approved" ? (
         <Button
+          variant="secondary"
           title="Ver la ficha"
           onPress={() => router.push({ pathname: "/place/[id]", params: { id } })}
         />

@@ -4,7 +4,8 @@ const { getDefaultConfig } = require("expo/metro-config");
 const config = getDefaultConfig(__dirname);
 
 // En desarrollo, el teléfono solo se conecta a este servidor, que reenvía /api/
-// al backend. Así el backend no queda abierto a toda la red.
+// y las fotos al backend. Así el backend no queda abierto a toda la red.
+const FORWARDED = ["/api/", "/media/"];
 const BACKEND = { hostname: "127.0.0.1", port: process.env.BACKEND_PORT || 8000 };
 
 function forwardToBackend(req, res) {
@@ -29,7 +30,7 @@ function forwardToBackend(req, res) {
 }
 
 config.server.enhanceMiddleware = (middleware) => (req, res, next) =>
-  req.url.startsWith("/api/")
+  FORWARDED.some((path) => req.url.startsWith(path))
     ? forwardToBackend(req, res)
     : middleware(req, res, next);
 

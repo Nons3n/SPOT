@@ -7,6 +7,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
 
+from apps.photos.services import with_cover
 from apps.users.permissions import IsModerator
 
 from .models import Category, Place
@@ -45,7 +46,7 @@ class PlaceListView(generics.ListAPIView):
     serializer_class = PlaceSerializer
 
     def get_queryset(self):
-        places = Place.objects.public()
+        places = with_cover(Place.objects.public())
         return places.select_related("city").prefetch_related("categories")
 
     @extend_schema(parameters=[PlaceQuerySerializer])
@@ -63,7 +64,7 @@ class PlaceDetailView(generics.RetrieveAPIView):
 
     permission_classes = [AllowAny]
     serializer_class = PlaceSerializer
-    queryset = Place.objects.public().select_related("city")
+    queryset = with_cover(Place.objects.public().select_related("city"))
 
 
 class ProposalListView(generics.ListCreateAPIView):

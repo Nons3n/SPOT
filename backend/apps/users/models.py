@@ -57,7 +57,7 @@ class User(AbstractUser):
 
 
 class UserProfile(models.Model):
-    """Datos públicos de una cuenta. La foto se agregará con las fotografías."""
+    """Datos públicos de una cuenta. Todavía no incluye una foto."""
 
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
     display_name = models.CharField("nombre visible", max_length=80, blank=True)

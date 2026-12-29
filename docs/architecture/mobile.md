@@ -30,7 +30,7 @@ Los correos de prueba no se envían: el código para confirmar una cuenta aparec
 
 ## Conexión con el backend
 
-En desarrollo, el teléfono solo habla con el servidor de Expo (puerto 8081), que reenvía `/api/` al backend. Así el backend sigue abierto únicamente en el PC. Está en `metro.config.js`; si cambias el puerto del backend, define `BACKEND_PORT`.
+En desarrollo, el teléfono solo habla con el servidor de Expo (puerto 8081), que reenvía `/api/` y `/media/` al backend. Así el backend sigue abierto únicamente en el PC. Está en `metro.config.js`; si cambias el puerto del backend, define `BACKEND_PORT`.
 
 Una versión instalable no tiene ese servidor y necesitará `EXPO_PUBLIC_API_URL` con la dirección pública de la API.
 
@@ -44,6 +44,12 @@ Usa MapLibre dentro de un WebView, con mapas de OpenFreeMap basados en OpenStree
 
 OpenFreeMap es gratuito y no garantiza disponibilidad. Antes de publicar hay que decidir si se mantiene o se cambia de proveedor. El cambio afecta solo a `src/components/map/`.
 
+## Fotografías
+
+La foto se elige con `expo-image-picker` y se achica a 2048 px antes de enviarla, para gastar menos datos. Se envía con `File` de `expo-file-system`, porque el `fetch` de Expo no admite la forma `{ uri, name, type }`. Un lugar sin fotos usa el color y el ícono de su categoría.
+
+La galería indica si la persona dio like, así que con la sesión iniciada también usa una clave `"mine"`.
+
 ## Comprobaciones
 
 ```powershell
@@ -54,6 +60,5 @@ npx expo export --platform android
 
 ## Pendiente
 
-- Fotografías: por ahora cada tarjeta usa el color y el ícono de su categoría.
 - Inicio de sesión con Google.
 - Pruebas automáticas de la app.

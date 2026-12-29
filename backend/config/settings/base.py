@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     "apps.users",
     "apps.cities",
     "apps.places",
+    "apps.photos",
 ]
 
 MIDDLEWARE = [
@@ -134,6 +135,11 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# Fotos de las personas. Para usar otro servicio, basta cambiar el almacenamiento
+# "default" de STORAGES: el código no depende de que estén en este disco.
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "apps.users.authentication.SessionTokenAuthentication",
@@ -150,4 +156,11 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": "API compartida por la app móvil y el panel web.",
     "VERSION": "0.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
+    # Hay varios campos "status" y "decision" con valores distintos.
+    "ENUM_NAME_OVERRIDES": {
+        "PlaceStatusEnum": "apps.places.models.Place.Status",
+        "PhotoStatusEnum": "apps.photos.models.PlacePhoto.Status",
+        "PlaceDecisionEnum": "apps.places.models.PlaceReview.Decision",
+        "PhotoDecisionEnum": "apps.photos.models.PhotoReview.Decision",
+    },
 }

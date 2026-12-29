@@ -11,6 +11,11 @@ function baseUrl() {
   throw new Error("Falta EXPO_PUBLIC_API_URL.");
 }
 
+/** Las direcciones que empiezan con "/" son del mismo servidor que la API. */
+export function mediaUrl(url: string) {
+  return url.startsWith("/") ? baseUrl() + url : url;
+}
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -59,14 +64,21 @@ function toError(status: number, body: any) {
   return new ApiError(message, status, fields, body);
 }
 
-type Options = { method?: string; body?: unknown; token?: string | null };
+type Options = {
+  method?: string;
+  body?: unknown;
+  token?: string | null;
+  timeout?: number;
+};
 
 export async function request<T>(
   path: string,
-  { method = "GET", body, token = sessionToken }: Options = {},
+  { method = "GET", body, token = sessionToken, timeout = TIMEOUT_MS }: Options = {},
 ): Promise<T> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeout);
+  // Con archivos, fetch agrega solo el Content-Type que corresponde.
+  const isForm = body instanceof FormData;
   let response: Response;
   let data: any = null;
   try {
@@ -76,10 +88,10 @@ export async function request<T>(
       signal: controller.signal,
       headers: {
         Accept: "application/json",
-        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+        ...(body === undefined || isForm ? {} : { "Content-Type": "application/json" }),
         ...(token ? { "X-Session-Token": token } : {}),
       },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: isForm ? body : body === undefined ? undefined : JSON.stringify(body),
     });
     const text = await response.text();
     try {

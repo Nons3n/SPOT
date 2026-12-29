@@ -1,16 +1,14 @@
-import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import type { Place } from "../types";
-import { categoryLook } from "../utils/categories";
 import { formatDistance } from "../utils/format";
 import { colors, radius } from "../utils/theme";
+import { CoverImage } from "./CoverImage";
 
 type Props = { place: Place; compact?: boolean };
 
 export function PlaceCard({ place, compact = false }: Props) {
-  const look = categoryLook(place.categories[0]?.slug);
   const details = [
     place.categories.map((category) => category.name).join(" · "),
     place.distance_m === null ? "" : `a ${formatDistance(place.distance_m)}`,
@@ -27,16 +25,12 @@ export function PlaceCard({ place, compact = false }: Props) {
         pressed && { opacity: 0.8 },
       ]}
     >
-      {/* Ocupará este espacio la foto del lugar, cuando exista esa etapa. */}
-      <View
-        style={[
-          styles.cover,
-          compact && styles.compactCover,
-          { backgroundColor: look.color },
-        ]}
-      >
-        <Ionicons name={look.icon} size={compact ? 32 : 44} color="#fff" />
-      </View>
+      <CoverImage
+        place={place}
+        size="thumbnail"
+        iconSize={compact ? 32 : 44}
+        style={compact ? styles.compactCover : styles.cover}
+      />
       <View style={[styles.body, compact && styles.compactBody]}>
         <Text style={styles.name} numberOfLines={2}>
           {place.name}
@@ -54,9 +48,9 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     elevation: 2,
   },
-  cover: { height: 150, alignItems: "center", justifyContent: "center" },
+  cover: { height: 190 },
   compactCard: { flexDirection: "row" },
-  compactCover: { width: 88, height: "auto", minHeight: 88 },
+  compactCover: { width: 88, minHeight: 88 },
   compactBody: { flex: 1, justifyContent: "center" },
   body: { padding: 16, gap: 4 },
   name: { fontSize: 18, fontWeight: "700", color: colors.text },

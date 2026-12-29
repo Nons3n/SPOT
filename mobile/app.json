@@ -25,6 +25,14 @@
       "expo-font",
       "@react-native-vector-icons/ionicons",
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "SPOT usa las fotos que elijas para compartirlas en un lugar.",
+          "cameraPermission": "SPOT usa la cámara para compartir fotos de un lugar.",
+          "microphonePermission": false
+        }
+      ],
+      [
         "expo-location",
         {
           "locationWhenInUsePermission": "SPOT usa tu ubicación para mostrarte lugares cercanos."

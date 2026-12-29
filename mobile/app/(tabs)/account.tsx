@@ -38,6 +38,11 @@ export default function Account() {
       </View>
       <Button title="Mis lugares" onPress={() => router.push("/proposals")} />
       <Button
+        title="Mis fotos"
+        variant="secondary"
+        onPress={() => router.push("/my-photos")}
+      />
+      <Button
         title="Editar perfil"
         variant="secondary"
         onPress={() => router.push("/edit-profile")}

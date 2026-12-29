@@ -2,7 +2,7 @@
 
 Aplicación móvil para descubrir lugares, panoramas y experiencias urbanas, con un panel web de administración. Parte en Santiago de Chile y se diseña para sumar otras ciudades.
 
-> **Estado:** preparación inicial. El backend tiene cuentas, roles y lugares, con propuestas, revisión y búsqueda por cercanía. La app móvil permite explorar, ver el mapa, crear una cuenta y proponer lugares. Todavía no hay fotos ni eventos, y el panel aún no tiene código.
+> **Estado:** preparación inicial. El backend tiene cuentas, roles, lugares y fotografías, con propuestas, revisión y búsqueda por cercanía. La app móvil permite explorar, ver el mapa, crear una cuenta, proponer lugares y compartir fotos. Todavía no hay eventos, y el panel aún no tiene código.
 
 ## Qué hará
 
@@ -61,6 +61,8 @@ Necesitas [Docker Desktop](https://www.docker.com/products/docker-desktop/) inst
    docker compose up -d --build
    ```
 
+   Usa el mismo comando después de bajar cambios, por si hay librerías nuevas.
+
 3. Abre <http://localhost:8000/api/health/>. Debe responder `{"status":"ok"}`.
 
 | Dirección | Qué es |
@@ -88,7 +90,7 @@ docker compose exec backend python manage.py makemigrations
 docker compose logs -f backend
 ```
 
-Más detalles en [backend](docs/architecture/backend.md), [cuentas, perfiles y roles](docs/api/cuentas.md) y [ciudades, categorías y lugares](docs/api/lugares.md).
+Más detalles en [backend](docs/architecture/backend.md), [cuentas, perfiles y roles](docs/api/cuentas.md), [ciudades, categorías y lugares](docs/api/lugares.md) y [fotografías](docs/api/fotos.md).
 
 ## App móvil
 

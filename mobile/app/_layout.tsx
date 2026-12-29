@@ -43,7 +43,18 @@ function Screens() {
     >
       <Stack.Screen name="(tabs)" options={{ headerShown: false, title: "Volver" }} />
       <Stack.Screen name="place/[id]" options={{ title: "" }} />
+      <Stack.Screen
+        name="gallery/[id]"
+        options={{
+          title: "Fotos",
+          headerStyle: { backgroundColor: "#111" },
+          headerTintColor: "#fff",
+        }}
+      />
       <Stack.Protected guard={signedIn}>
+        <Stack.Screen name="add-photo/[id]" options={{ title: "Agregar una foto" }} />
+        <Stack.Screen name="report/[id]" options={{ title: "Reportar foto" }} />
+        <Stack.Screen name="my-photos" options={{ title: "Mis fotos" }} />
         <Stack.Screen name="proposals" options={{ title: "Mis lugares" }} />
         <Stack.Screen name="proposal/[id]" options={{ title: "Propuesta" }} />
         <Stack.Screen name="edit-profile" options={{ title: "Editar perfil" }} />

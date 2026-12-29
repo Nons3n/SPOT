@@ -3,6 +3,8 @@ from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from apps.cities.models import City
+from apps.photos.serializers import CoverSerializer
+from apps.photos.services import with_cover
 from config.fields import LocationField
 
 from .models import Category, Place, PlaceReview
@@ -21,6 +23,12 @@ class PlaceSerializer(serializers.ModelSerializer):
     city = serializers.SlugRelatedField(slug_field="slug", read_only=True)
     categories = CategorySerializer(many=True, read_only=True)
     location = LocationField()
+    cover = CoverSerializer(
+        source="cover_files",
+        read_only=True,
+        allow_null=True,
+        help_text="Foto publicada con más likes, si hay alguna.",
+    )
     distance_m = serializers.SerializerMethodField(
         help_text="Metros hasta el punto buscado. Solo viene al buscar por cercanía."
     )
@@ -35,6 +43,7 @@ class PlaceSerializer(serializers.ModelSerializer):
             "location",
             "city",
             "categories",
+            "cover",
             "distance_m",
         ]
 
@@ -93,7 +102,8 @@ class ProposalSerializer(PlaceSerializer):
     @extend_schema_field(PlaceSerializer(many=True))
     def get_possible_duplicates(self, place):
         places = possible_duplicates(place, self.duplicate_candidates())
-        places = places.select_related("city").prefetch_related("categories")[:5]
+        places = places.select_related("city").prefetch_related("categories")
+        places = with_cover(places)[:5]
         return PlaceSerializer(places, many=True).data
 
     def duplicate_candidates(self):
